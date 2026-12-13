@@ -65,6 +65,12 @@ try{
 		assert(nextEvent($server) === [2, $id, ""]);
 		assert($server->acknowledged($id) === 1);
 		if($i === 0){
+			$large = str_repeat("a", 16384);
+			$wire = pack("N", strlen($large)) . $large . pack("N", 1) . "b";
+			assert(fwrite($peer, $wire) === strlen($wire));
+			$event = nextEvent($server);
+			assert(nextEvent($server) === [2, $id, "b"]);
+			assert($event === [2, $id, $large]);
 			$chunk = str_repeat("x", 2 << 20);
 			try{
 				$server->send($id, $chunk . "x");

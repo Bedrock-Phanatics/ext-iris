@@ -64,6 +64,7 @@ const Server = struct {
             .struct_size = @sizeOf(abi.iris_loop_options),
             .max_connections = @intCast(limit),
             .max_events_per_poll = 256,
+            .buffer_size = (4 << 10) + 16,
             .handshakes_per_poll = 2,
         };
         const conn: abi.iris_conn_options = .{
