@@ -28,6 +28,6 @@ Call `poll()` without blocking, drain `next()` until null, then `flush()`. Each 
 | 3 | Closed | Iris close reason |
 | 4 | Writable | 0 |
 
-Use `Server::wait($fd, $timeoutMs)` on the descriptor from `fd()` to integrate with an external sleeper. Respect `timeoutMs()` (negative means no deadline). The wait accepts 0?1000 ms. Stop and join any waiter before shutdown, destruction or replacing the server. Never close the borrowed descriptor.
+Use `Server::wait($fd, $timeoutMs)` on the descriptor from `fd()` to integrate with an external sleeper. Respect `timeoutMs()` (negative means no deadline). The wait accepts 0 to 1000 ms. Stop and join any waiter before shutdown, destruction or replacing the server. Never close the borrowed descriptor.
 
 `send()` returns a sequence scoped to the current handle. Exception code -4 means the message was refused. Bound pending data and retry in order on writable. Other negative codes are Iris ABI failures. `acknowledged()` returns cumulative peer transport delivery, with no application commit guarantee. Never replay ambiguous sends on reconnect. `close($id, true)` starts a graceful drain while polling continues. `shutdown()` releases the loop immediately. TLS closes at the traffic-key limit, requiring a new connection and fresh application authentication.
