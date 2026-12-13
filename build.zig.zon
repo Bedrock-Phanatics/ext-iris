@@ -1,0 +1,13 @@
+.{
+    .name = .ext_iris,
+    .version = "0.1.0",
+    .fingerprint = 0x64360ce8784db5ec,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        .phpz = .{
+            .url = "git+https://github.com/happystraw/phpz#00d4eb9fcfd42382aae489444727926b8bf16f1d",
+            .hash = "phpz-0.0.0-D3BhOA2wFQDjzXMVqZDonjuSSt89tqNJiLJKz2UIugAr",
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "iris.stub.php", "iris_arginfo.h", "extension.h", "src", "tests", "README.md" },
+}
