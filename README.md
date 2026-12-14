@@ -4,7 +4,7 @@ A PHP 8.4 extension for 64-bit Linux. Zig 0.17 and [phpz](https://github.com/hap
 
 ## Build and test
 
-Build [iris-zig](https://github.com/TrixNEW/iris-zig) at revision `56f7b52543c4e8a51b7740e4935112399fb2af98` in a sibling checkout. Use the same PHP headers and thread-safety setting as the target runtime.
+Build [iris-zig](https://github.com/TrixNEW/iris-zig) at revision `01267cdec3accc02b60b6028d626d05802e415be` in a sibling checkout for the measured TLS and buffer changes. The earlier `56f7b52` C ABI is still supported. Use the same PHP headers and thread-safety setting as the target runtime.
 
 ```sh
 (cd ../iris-zig && zig build -Doptimize=ReleaseSafe)
